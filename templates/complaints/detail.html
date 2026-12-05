@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ complaint.number }} · ResolveIt{% endblock %}
+{% block content %}
+<p><a href="{% url 'my_complaints' %}">‹ My complaints</a></p>
+<section class="panel wide">
+  <div class="head-row">
+    <div><h1>{{ complaint.title }}</h1>
+      <p class="hint">Complaint number <b>{{ complaint.number }}</b> · {{ complaint.get_category_display }} · Filed {{ complaint.created_at|date:"j M Y, g:i a" }}</p></div>
+    <span class="pill big {{ complaint.status }}">{{ complaint.get_status_display }}</span>
+  </div>
+  <ol class="track" aria-label="Complaint status">
+    {% for value, label in steps %}
+      <li class="{% if value == complaint.status %}current{% endif %}" data-value="{{ value }}">{{ label }}</li>
+    {% endfor %}
+  </ol>
+  <h2>Your description</h2>
+  <p class="body-text">{{ complaint.description|linebreaksbr }}</p>
+</section>
+<section class="panel wide">
+  <h2>Complaint history</h2>
+  <ol class="timeline">
+    {% for u in updates %}
+      <li class="t-{{ u.kind }} s-{{ u.status }}">
+        <div class="t-head"><b>{% if u.kind == 'submitted' %}Submitted{% elif u.kind == 'response' %}Response from ResolveIt team{% else %}Status updated{% endif %}</b>
+          <time datetime="{{ u.created_at|date:'c' }}">{{ u.created_at|date:"j M Y, g:i a" }}</time></div>
+        <p>{{ u.message|linebreaksbr }}</p>
+      </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endblock %}

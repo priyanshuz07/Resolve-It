@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}New complaint · ResolveIt{% endblock %}
+{% block content %}
+<section class="panel wide">
+  <h1>Submit a complaint</h1>
+  <ol class="stepper" aria-label="Progress">
+    <li class="current"><span>1</span>Category</li>
+    <li><span>2</span>Details</li>
+    <li><span>3</span>Review</li>
+  </ol>
+  <form method="post" id="complaint-form" class="form" novalidate>{% csrf_token %}
+    <fieldset class="step">
+      <legend>What is the complaint about?</legend>
+      {{ form.category.errors }}
+      <div class="choices">
+        {% for radio in form.category %}
+          <label class="choice">{{ radio.tag }}<span data-label>{{ radio.choice_label }}</span></label>
+        {% endfor %}
+      </div>
+      <p class="nav"><button type="button" class="btn js-only" data-next>Continue</button></p>
+    </fieldset>
+    <fieldset class="step">
+      <legend>Describe the problem</legend>
+      <div><label for="{{ form.title.id_for_label }}">Short title</label>{{ form.title.errors }}{{ form.title }}</div>
+      <div><label for="{{ form.description.id_for_label }}">What happened, and where?</label>{{ form.description.errors }}{{ form.description }}
+        <p class="hint">Include the location and how long it has been going on (at least 20 characters).</p></div>
+      <p class="nav"><button type="button" class="btn ghost js-only" data-back>Back</button>
+        <button type="button" class="btn js-only" data-next>Continue</button></p>
+    </fieldset>
+    <fieldset class="step">
+      <legend>Check and submit</legend>
+      <dl class="review js-only">
+        <dt>Category</dt><dd data-review="category"></dd>
+        <dt>Title</dt><dd data-review="title"></dd>
+        <dt>Description</dt><dd data-review="description"></dd>
+      </dl>
+      <p class="nav"><button type="button" class="btn ghost js-only" data-back>Back</button>
+        <button type="submit" class="btn">Submit complaint</button></p>
+    </fieldset>
+  </form>
+</section>
+{% endblock %}

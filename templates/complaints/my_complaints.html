@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}My complaints · ResolveIt{% endblock %}
+{% block content %}
+<div class="head-row"><h1>My complaints</h1><a class="btn" href="{% url 'submit' %}">New complaint</a></div>
+<div class="counts">
+  <span><b>{{ total }}</b> total</span>
+  <span class="pill pending"><b>{{ counts.pending }}</b> Pending</span>
+  <span class="pill in_progress"><b>{{ counts.in_progress }}</b> In Progress</span>
+  <span class="pill resolved"><b>{{ counts.resolved }}</b> Resolved</span>
+</div>
+{% for c in complaints %}
+  <a class="item" href="{% url 'complaint_detail' c.number %}">
+    <span class="bar {{ c.status }}"></span>
+    <span class="item-main"><strong>{{ c.title }}</strong>
+      <small>{{ c.number }} · {{ c.get_category_display }} · Filed {{ c.created_at|date:"j M Y" }}</small></span>
+    <span class="pill {{ c.status }}">{{ c.get_status_display }}</span>
+  </a>
+{% empty %}
+  <div class="panel"><p>You have not submitted any complaints yet.</p><a class="btn" href="{% url 'submit' %}">Submit your first complaint</a></div>
+{% endfor %}
+{% endblock %}

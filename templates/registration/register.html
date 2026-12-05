@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Create account · ResolveIt{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>Create your account</h1>
+  <form method="post" class="form">{% csrf_token %}{{ form.as_div }}<button class="btn" type="submit">Create account</button></form>
+  <p class="hint">Already registered? <a href="{% url 'login' %}">Log in</a>.</p>
+</section>
+{% endblock %}

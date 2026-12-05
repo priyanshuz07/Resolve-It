@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="intro">
+  <div>
+    <h1>Report a problem. Follow it until it is resolved.</h1>
+    <p>Tell us about electricity, water, cleanliness or infrastructure issues in your area. You get a complaint number, and every action taken is recorded on your complaint’s timeline.</p>
+    <p class="cta">
+      {% if user.is_authenticated %}
+        <a class="btn big" href="{% url 'submit' %}">Submit a complaint</a>
+        <a class="btn big ghost" href="{% url 'my_complaints' %}">Track my complaints</a>
+      {% else %}
+        <a class="btn big" href="{% url 'register' %}">Create an account</a>
+        <a class="btn big ghost" href="{% url 'login' %}">Log in</a>
+      {% endif %}
+    </p>
+  </div>
+  <ol class="how">
+    <li><b>Submit</b><span>Choose a category and describe the problem in three short steps.</span></li>
+    <li><b>Review</b><span>The department picks it up and marks it In Progress.</span></li>
+    <li><b>Resolve</b><span>You see the official response and the final Resolved status.</span></li>
+  </ol>
+</section>
+{% endblock %}
